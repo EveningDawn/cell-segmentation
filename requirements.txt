@@ -1,0 +1,13 @@
+numpy
+opencv-python
+matplotlib
+ultralytics
+rfdetr
+pycocotools
+notebook
+pandas
+seaborn
+Pillow
+tqdm
+torch
+torchvision

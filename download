@@ -1,0 +1,15 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+/data/*
+!/data/README.md
+/weights/*
+!/weights/README.md
+/runs/
+*.pt
+*.pth
+/outputs/
+*.ckpt
+*.tar
+*.zip
