@@ -35,8 +35,6 @@ A compatible PyTorch/CUDA environment is recommended for inference. Dependency v
 
 Download LIVECell from the [official dataset repository](https://github.com/sartorius-research/LIVECell). Prepare the RF-DETR-style COCO directory described in [data/README.md](data/README.md), and obtain the exact trained checkpoints described in [weights/README.md](weights/README.md). Alternatively, set the environment variables `LIVECELL_ROOT`, `YOLO_WEIGHTS`, and `RFDETR_WEIGHTS`. Run the comparison notebook with its working directory set to the repository root. The historical YOLO notebook retains Colab paths and requires adaptation and earlier setup; it is not a standalone training pipeline.
 
-The newly added notebooks retain their original Colab setup and experiment-specific paths. Review and adapt these paths before running; some cells assume earlier checkpoints, prepared patch datasets or saved predictions. Do not run all cells blindly, particularly dataset extraction and cleanup commands.
-
 Install a compatible PyTorch build first if GPU support is needed. For SAM and Mask R-CNN, install the optional packages from their official repositories following their platform-specific instructions:
 
 - [Segment Anything](https://github.com/facebookresearch/segment-anything)
@@ -58,7 +56,7 @@ The script accepts `SAM_CHECKPOINT`, `LIVECELL_TEST_IMAGES`, `LIVECELL_TEST_JSON
 
 ## Evaluation
 
-The comparison uses confidence-ordered, one-to-one mask matching at IoU 0.50 and computes per-image F1 from true positives, false positives and false negatives. It ranks images by RF-DETR F1 minus YOLO F1 and visualizes selected RF-DETR wins. These selected images are not representative of aggregate performance. Images that fail inference or cannot be found are skipped by the original evaluation logic.
+The comparison uses confidence-ordered, one-to-one mask matching at IoU 0.50 and computes per-image F1 from true positives, false positives and false negatives. It ranks images by RF-DETR F1 minus YOLO F1 and visualizes selected RF-DETR wins. These selected images are not representative of aggregate performance. The evaluation skips missing images and images where inference fails.
 
 Selected recorded standalone-model results:
 
@@ -71,6 +69,6 @@ Selected recorded standalone-model results:
 
 These are historical reported values, not newly reproduced measurements. The CSV also includes curation configurations. The supplement describes stronger AP/AR performance for the agentic and hybrid systems at low-to-moderate IoU thresholds.
 
-## Status and attribution
+## Limitations
 
-The expanded archive includes RF-DETR training, curation and hybrid code, but not the complete agentic orchestration. Checkpoint binaries are deliberately excluded; the exact identity of the supplied YOLO and Mask R-CNN weights relative to the reported experiments was not verified. Raw Word documents, slides, duplicate notebooks and bulky saved outputs are excluded. The earlier curated repository files are retained. New notebooks were cleaned of outputs and execution metadata, not fully ported from Colab. The comparison notebook was adapted to configurable paths and corrected to pass BGR arrays to Ultralytics. Model inference has not been rerun. Review publication permissions, collaborator attribution and dataset/model terms before making the repository public. No software license is asserted here.
+This repository includes the RF-DETR training, curation, and hybrid inference code. The complete agentic workflow and pretrained model weights are not included. Some notebooks are designed to run in Google Colab and may require modifications to run locally. The YOLO and Mask R-CNN weights have not been verified against those used in the reported experiments. Model inference has not been rerun since the comparison notebook was updated.
